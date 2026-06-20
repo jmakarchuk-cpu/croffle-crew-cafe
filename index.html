@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Croffle Crew Cafe</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -30,6 +30,124 @@
       color: var(--text);
       overflow-x: hidden;
     }
+
+    /* ── MENU MODAL ── */
+    .menu-modal-overlay {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(42,38,33,0.6);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .menu-modal-overlay.open {
+      opacity: 1; pointer-events: all;
+    }
+    .menu-modal {
+      background: #cde0d6;
+      border-radius: 1rem;
+      padding: 2.5rem 2.5rem 2rem;
+      max-width: 680px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.34,1.36,0.64,1), opacity 0.3s ease;
+      opacity: 0;
+      font-family: 'Space Mono', monospace;
+    }
+    .menu-modal-overlay.open .menu-modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1.25rem;
+      background: none; border: none;
+      font-size: 1.5rem; cursor: pointer;
+      color: #2a2621; opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .modal-close:hover { opacity: 1; }
+
+    .mm-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1.75rem;
+    }
+    .mm-logo {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 2.8rem;
+      color: #1a1410;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .mm-hours {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      text-align: right;
+      color: #1a1410;
+      line-height: 1.6;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .mm-title-box {
+      border: 2px solid #1a1410;
+      border-radius: 1rem;
+      padding: 0.75rem 1.5rem;
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+    .mm-title-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: #1a1410;
+      letter-spacing: 3px;
+    }
+
+    .mm-divider { border: none; border-top: 1.5px solid #1a1410; margin: 0.75rem 0 1.25rem; }
+
+    .mm-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0 3rem;
+    }
+
+    .mm-section { margin-bottom: 1.75rem; }
+
+    .mm-section h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: #1a1410;
+      letter-spacing: 2px;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .mm-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.72rem; color: #1a1410;
+      padding: 0.28rem 0;
+      letter-spacing: 0.5px;
+    }
+
+    .mm-box {
+      border: 2px solid #1a1410;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      margin-top: 0.5rem;
+    }
+    .mm-box h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; color: #1a1410;
+      letter-spacing: 2px; margin-bottom: 0.4rem;
+    }
+    .mm-box .mm-divider { margin: 0.4rem 0 0.6rem; }
+    .mm-box .mm-row { font-size: 0.7rem; }
+    .mm-syrup-list {
+      font-size: 0.7rem; color: #1a1410;
+      line-height: 1.9; letter-spacing: 0.5px;
+    }
+    .mm-syrup-list strong { font-weight: 700; }
 
     /* ── NAV ── */
     nav {
@@ -516,7 +634,7 @@
     <h1>Cozy Sips &amp;<br><em>Golden</em><br>Croffles</h1>
     <p class="hero-sub">A soft-lit corner in Clackamas Town Center where handcrafted coffee meets freshly pressed croffles — the croissant-waffle you'll come back for every time.</p>
     <div class="hero-actions">
-      <a href="#menu" class="btn btn-dark">Explore Menu</a>
+      <a href="#" class="btn btn-dark open-menu-modal">Explore Menu</a>
       <a href="https://maps.app.goo.gl/AEZKarVkd6gaYEbR7" target="_blank" class="btn btn-ghost">Find Us</a>
     </div>
     <div class="hero-rating">
@@ -884,6 +1002,30 @@
 </div>
 
 <script>
+  // Menu modal
+  const modal = document.getElementById('menuModal');
+  const closeBtn = document.getElementById('modalClose');
+
+  document.querySelectorAll('.open-menu-modal').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+
   // Float photo hover
   document.querySelectorAll('.float-photo').forEach(photo => {
     photo.addEventListener('mouseenter', () => {
