@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Croffle Crew Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f4f1ec;
+      --white: #fdfcfa;
+      --sage: #b5c4b1;
+      --sage-light: #dce8d8;
+      --sage-dark: #7a9e73;
+      --sand: #e8ddd0;
+      --stone: #c9b99a;
+      --text: #2a2621;
+      --muted: #7a6f65;
+      --tile: #c5ddd3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(244,241,236,0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(181,196,177,0.25);
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: -0.2px;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
+    nav ul a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.82rem; letter-spacing: 0.8px; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--text) !important;
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.8rem !important;
+      letter-spacing: 0.5px !important;
+      transition: opacity 0.2s !important;
+    }
+    .nav-cta:hover { opacity: 0.8 !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+      gap: 2rem;
+    }
+
+    .hero-bg-blob {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: var(--sage-light);
+      border-radius: 50%;
+      top: -200px; right: -200px;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    .hero-left { position: relative; z-index: 1; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.78rem; letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--sage-dark); }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5rem);
+      line-height: 1.0;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+
+    h1 em { font-style: italic; color: var(--sage-dark); }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 400px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.85rem 2rem; border-radius: 999px;
+      text-decoration: none; font-size: 0.88rem;
+      transition: all 0.22s; display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .btn-dark { background: var(--text); color: var(--white); }
+    .btn-dark:hover { background: #3d3830; transform: translateY(-1px); }
+
+    .btn-ghost {
+      border: 1.5px solid var(--stone);
+      color: var(--muted);
+    }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+
+    .hero-rating {
+      margin-top: 3rem;
+      display: flex; align-items: center; gap: 1rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--sand);
+    }
+
+    .rating-stars { color: #c8a96e; font-size: 1rem; }
+
+    .rating-text { font-size: 0.82rem; color: var(--muted); }
+    .rating-text strong { color: var(--text); }
+
+    /* Hero floating photos */
+    .hero-right {
+      position: relative; z-index: 1;
+      height: 620px;
+    }
+
+    .float-photo {
+      position: absolute;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(42,38,33,0.14);
+      transition: transform 0.45s cubic-bezier(0.34, 1.36, 0.64, 1),
+                  box-shadow 0.45s ease,
+                  z-index 0s;
+      cursor: pointer;
+    }
+
+    .float-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: scale 0.45s ease;
+    }
+
+    .float-photo.is-hovered {
+      transform: scale(1.08) rotate(0deg) translateY(-8px) !important;
+      box-shadow: 0 32px 80px rgba(42,38,33,0.22);
+      z-index: 50 !important;
+    }
+
+    .fp-1 { width: 190px; height: 250px; top: 0; left: 20px; transform: rotate(-3deg); z-index: 4; }
+    .fp-2 { width: 170px; height: 220px; top: 30px; left: 210px; transform: rotate(4deg); z-index: 2; }
+    .fp-3 { width: 185px; height: 240px; top: 10px; right: 10px; transform: rotate(-1.5deg); z-index: 6; }
+    .fp-4 { width: 195px; height: 255px; bottom: 10px; left: 30px; transform: rotate(2deg); z-index: 5; }
+    .fp-5 { width: 175px; height: 230px; bottom: 30px; left: 230px; transform: rotate(-2.5deg); z-index: 3; }
+    .fp-6 { width: 185px; height: 245px; bottom: 5px; right: 5px; transform: rotate(3deg); z-index: 1; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 3rem; }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    .label {
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: var(--sage-dark); margin-bottom: 0.75rem; font-weight: 500;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      color: var(--text); line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--white); }
+
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+
+    .about-text h2 { margin-bottom: 1.25rem; }
+
+    .about-text p {
+      font-size: 1rem; color: var(--muted); line-height: 1.85;
+      font-weight: 300; margin-bottom: 1rem;
+    }
+
+    .about-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+    .chip {
+      background: var(--bg);
+      border: 1px solid var(--sand);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .about-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .about-photo {
+      border-radius: 1.25rem; overflow: hidden;
+      aspect-ratio: 3/4; position: relative;
+    }
+
+    .about-photo:first-child {
+      grid-row: span 2;
+      aspect-ratio: unset;
+    }
+
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── MENU ── */
+    .menu { background: var(--bg); }
+
+    .menu-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 64px rgba(42,38,33,0.1);
+    }
+
+    .menu-card-top {
+      padding: 2rem 2rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+
+    .menu-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem; color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .menu-card .sub {
+      font-size: 0.82rem; color: var(--muted); font-weight: 300;
+    }
+
+    .menu-card-icon {
+      width: 50px; height: 50px;
+      border-radius: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .icon-sage { background: var(--sage-light); }
+    .icon-sand { background: var(--sand); }
+    .icon-tile { background: #d8eee9; }
+    .icon-stone { background: #ede3d6; }
+
+    .menu-items {
+      list-style: none;
+      padding: 0 2rem 2rem;
+      border-top: 1px solid var(--bg);
+      padding-top: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .menu-items li {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--bg);
+      font-size: 0.88rem; color: var(--muted);
+    }
+
+    .menu-items li:last-child { border-bottom: none; }
+    .price { color: var(--text); font-weight: 500; }
+
+    /* Photo strip in menu */
+    .photo-strip {
+      display: flex; gap: 1rem; margin: 3rem 0 0;
+      overflow: visible;
+    }
+
+    .strip-photo {
+      flex: 0 0 auto;
+      width: 240px; height: 320px;
+      border-radius: 1.25rem; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(42,38,33,0.1);
+      transform: rotate(-1.5deg);
+    }
+
+    .strip-photo:nth-child(2) { transform: rotate(1deg); margin-top: 2rem; }
+    .strip-photo:nth-child(3) { transform: rotate(-0.5deg); margin-top: -1rem; }
+    .strip-photo:nth-child(4) { transform: rotate(2deg); margin-top: 1rem; }
+
+    .strip-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── INFO ── */
+    /* ── GALLERY ── */
+    .gallery { background: var(--bg); padding-bottom: 2rem; }
+
+    .gallery-intro { margin-bottom: 3rem; }
+
+    .gallery-scatter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.25rem;
+    }
+
+    .gp {
+      border-radius: 1.25rem; overflow: hidden;
+      box-shadow: 0 8px 32px rgba(42,38,33,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gp:hover {
+      transform: scale(1.03);
+      box-shadow: 0 20px 50px rgba(42,38,33,0.16);
+    }
+
+    .gp img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .gp-tall { grid-row: span 2; }
+    .gp-wide { grid-column: span 2; }
+
+    .gp-1  { aspect-ratio: 3/4; }
+    .gp-2  { aspect-ratio: 1; }
+    .gp-3  { aspect-ratio: 1; }
+    .gp-4  { aspect-ratio: 3/4; grid-row: span 2; }
+    .gp-5  { aspect-ratio: 16/9; grid-column: span 2; }
+    .gp-6  { aspect-ratio: 1; }
+    .gp-7  { aspect-ratio: 1; }
+
+    /* ── INFO ── */
+    .info { background: var(--text); color: var(--white); }
+
+    .info h2 { color: var(--white); margin-bottom: 3.5rem; }
+    .info .label { color: var(--sage); }
+
+    .info-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .info-block { padding: 2rem; background: rgba(255,255,255,0.05); border-radius: 1.25rem; }
+
+    .info-block h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem; color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+
+    .info-block p, .info-block a {
+      font-size: 0.88rem; color: rgba(255,255,255,0.55);
+      line-height: 1.85; text-decoration: none; display: block;
+    }
+
+    .info-block a:hover { color: var(--sage); }
+
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; color: rgba(255,255,255,0.5);
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .open { color: #88c98a; }
+
+    .info-cta {
+      display: inline-block; margin-top: 1.25rem;
+      background: var(--white); color: var(--text);
+      padding: 0.65rem 1.5rem; border-radius: 999px;
+      font-size: 0.82rem; text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      transition: opacity 0.2s;
+    }
+
+    .info-cta:hover { opacity: 0.85; }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--white); }
+
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .review {
+      background: var(--bg);
+      border-radius: 1.25rem;
+      padding: 2rem;
+    }
+
+    .review-stars { color: #c8a96e; font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .review p {
+      font-size: 0.92rem; color: var(--muted);
+      line-height: 1.8; font-style: italic;
+      margin-bottom: 1.25rem; font-weight: 300;
+    }
+
+    .review-name { font-size: 0.82rem; font-weight: 500; color: var(--text); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--sand);
+      padding: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem; color: var(--text);
+    }
+
+    footer p {
+      font-size: 0.82rem; color: var(--muted);
+    }
+
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      text-decoration: none; font-size: 0.8rem;
+      color: var(--muted); letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+      .hero-right { height: 360px; }
+      .about-inner { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Croffle Crew</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#info">Visit</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="tel:9714479572" class="nav-cta">Order Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-blob"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Happy Valley, Oregon</div>
+    <h1>Cozy Sips &amp;<br><em>Golden</em><br>Croffles</h1>
+    <p class="hero-sub">A soft-lit corner in Clackamas Town Center where handcrafted coffee meets freshly pressed croffles — the croissant-waffle you'll come back for every time.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn btn-dark">Explore Menu</a>
+      <a href="https://maps.app.goo.gl/AEZKarVkd6gaYEbR7" target="_blank" class="btn btn-ghost">Find Us</a>
+    </div>
+    <div class="hero-rating">
+      <span class="rating-stars">★★★★★</span>
+      <p class="rating-text"><strong>4.6</strong> &nbsp;·&nbsp; 389 Google reviews</p>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="float-photo fp-1">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGi9oysGSCl0Lz7x3qihjAayjw5Ed9dXijGXkgLrdkiMY2vpCiASJOMApoIlYuDaIVN8-BC7W5YzOkrj9cUXMU81INiwsSx1RFiua3CqDExebzo8Eof3Toxc9jgHbFjO-Ko5jeuvk_qV9qD=w600-h800-k-no" alt="Croffle Crew food" />
+    </div>
+    <div class="float-photo fp-2">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH0-AFG6S1DwDDr6lEN3KE4CfWchTDTGqB2ldBF-gFAzbagrJliCDPXkS1hpEsg7lawFCZc_UfPp6oqOO8My__SzgH8sIef4zNDDk9qgTarawjMWaMgLHjDox_mux_4y2dBUq55ozWRVKE-=w600-h800-k-no" alt="Croffle Crew drink" />
+    </div>
+    <div class="float-photo fp-3">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTfciJw1Wmu4Cjro1BxKe8vuyeYHHoW-TZlj8QnAvCxmh6a58MdoTVlE88j8wVddITs2pOjzVnGuWufh_ooCyyvJMmls4lEkYzfgc2bBVcRz3PeUoRpnRAHUejawNX2gjt8FZHeP63zm9D=w600-h800-k-no" alt="Croffle Crew menu item" />
+    </div>
+    <div class="float-photo fp-4">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHOZwm3wAhyaoakR-JazLlVvAfgWDc9qSbTMAmBHZRbxVDzEDCK8OkmAABe327Ha700jhdFcItRFiVEl-7yDeppqb2wdA2X09FuiLaG-f_imdI0qv1C7BirTTc34UIfcmkVRJMk6bCnbLk=w600-h800-k-no" alt="Croffle Crew specialty" />
+    </div>
+    <div class="float-photo fp-5">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF-b4mXZIWff-A1Qi3siRwgKfm3gURE8Py0B1muxQQeCKO0LjSKN5cNXQ6Sdo9t1a9M7da4v1kT3Ak7HlT_oiI7yu-fX1BEb1DeT3jJ2a4NhApa1WpCsetR6xYeC2wb1lV3WQYcIWh2e-U=w600-h800-k-no" alt="Croffle Crew item" />
+    </div>
+    <div class="float-photo fp-6">
+      <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHHGo5yz6KH1YTMkOaDyIWtS-5U2fLoCAZh-YmZLHTl67n6dcOx588VMYoffJ0uYnvpuweDbkE11q3psBe4U5DfdlxKFfRPkhRnIp0_7kjxD9EiMDLbPetczUSAzsHUKw5IEP4qtDXFkioZ=w600-h800-k-no" alt="Croffle Crew item" />
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <p class="label">Our Space</p>
+        <h2>Light, Warm &amp; Made for Lingering</h2>
+        <p>Step into our airy, mint-tiled cafe tucked inside Clackamas Town Center. We designed every corner to feel like a breath of fresh air — soft textures, natural wood, and warm light that makes your coffee taste even better.</p>
+        <p>Croffles are our signature: freshly laminated croissant dough pressed to a crispy, pillowy golden finish. Pair one with our house espresso drinks and you've got the perfect afternoon.</p>
+        <div class="about-chips">
+          <span class="chip">🪑 Dine-in</span>
+          <span class="chip">🛍️ Takeout</span>
+          <span class="chip">🛵 Delivery</span>
+          <span class="chip">☕ Specialty Coffee</span>
+          <span class="chip">🧇 Fresh Croffles</span>
+          <span class="chip">Open until 11 PM</span>
+        </div>
+      </div>
+      <div class="about-photo-grid">
+        <div class="about-photo">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH0-AFG6S1DwDDr6lEN3KE4CfWchTDTGqB2ldBF-gFAzbagrJliCDPXkS1hpEsg7lawFCZc_UfPp6oqOO8My__SzgH8sIef4zNDDk9qgTarawjMWaMgLHjDox_mux_4y2dBUq55ozWRVKE-=w800-h1200-k-no" alt="Cafe item" />
+        </div>
+        <div class="about-photo" style="aspect-ratio:1;">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGi9oysGSCl0Lz7x3qihjAayjw5Ed9dXijGXkgLrdkiMY2vpCiASJOMApoIlYuDaIVN8-BC7W5YzOkrj9cUXMU81INiwsSx1RFiua3CqDExebzo8Eof3Toxc9jgHbFjO-Ko5jeuvk_qV9qD=w800-h800-k-no" alt="Cafe item" />
+        </div>
+        <div class="about-photo" style="aspect-ratio:1;">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTfciJw1Wmu4Cjro1BxKe8vuyeYHHoW-TZlj8QnAvCxmh6a58MdoTVlE88j8wVddITs2pOjzVnGuWufh_ooCyyvJMmls4lEkYzfgc2bBVcRz3PeUoRpnRAHUejawNX2gjt8FZHeP63zm9D=w800-h800-k-no" alt="Cafe item" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header">
+      <div>
+        <p class="label">What We Serve</p>
+        <h2>The Menu</h2>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);">$10–$20 per person</p>
+    </div>
+
+    <p class="sub" style="margin-bottom:0.75rem;color:var(--muted);font-size:0.8rem;">S / M / L where applicable · Add-ons: Alt milk +$1 · Extra shot +$1</p>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div>
+            <h3>Coffee</h3>
+            <p class="sub">Pulled fresh to order</p>
+          </div>
+          <div class="menu-card-icon icon-stone">☕</div>
+        </div>
+        <ul class="menu-items">
+          <li><span>Espresso</span><span class="price">$4</span></li>
+          <li><span>Americano</span><span class="price">$4</span></li>
+          <li><span>Drip</span><span class="price">$3.5 / 3.75 / 4</span></li>
+          <li><span>Cold Brew</span><span class="price">$4.5 / 5</span></li>
+        </ul>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div>
+            <h3>Coffee &amp; Milk</h3>
+            <p class="sub">Espresso with steamed milk</p>
+          </div>
+          <div class="menu-card-icon icon-sand">🥛</div>
+        </div>
+        <ul class="menu-items">
+          <li><span>Cortado</span><span class="price">$4.5</span></li>
+          <li><span>Capp / Flat White</span><span class="price">$5</span></li>
+          <li><span>Latte</span><span class="price">$5 / 5.5 / 6</span></li>
+          <li><span>Mocha</span><span class="price">$6 / 6.5 / 7</span></li>
+        </ul>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div>
+            <h3>Non-Coffee</h3>
+            <p class="sub">Tea, cider &amp; more</p>
+          </div>
+          <div class="menu-card-icon icon-tile">🍵</div>
+        </div>
+        <ul class="menu-items">
+          <li><span>Chai Tea</span><span class="price">$4.5 / 5 / 5.5</span></li>
+          <li><span>Steamer / Hot Cocoa</span><span class="price">$4 / 4.5 / 5</span></li>
+          <li><span>Smith Tea</span><span class="price">$4</span></li>
+          <li><span>London Fog</span><span class="price">$4.5 / 4.75 / 5</span></li>
+          <li><span>Apple Cider</span><span class="price">$4 / 4.5 / 5</span></li>
+          <li><span>Coke</span><span class="price">$4</span></li>
+          <li><span>House Made Mojito</span><span class="price">$4.5</span></li>
+        </ul>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-card-top">
+          <div>
+            <h3>Matcha</h3>
+            <p class="sub">House matcha, made to order</p>
+          </div>
+          <div class="menu-card-icon icon-sage">🍃</div>
+        </div>
+        <ul class="menu-items">
+          <li><span>Matcha Americano</span><span class="price">$3.5</span></li>
+          <li><span>Matcha Latte</span><span class="price">$5 / 5.5 / 6.5</span></li>
+        </ul>
+        <div style="margin:0 2rem 1.5rem;padding:1rem;background:var(--bg);border-radius:0.75rem;">
+          <p style="font-size:0.78rem;font-weight:600;color:var(--text);margin-bottom:0.5rem;">House Sweeteners <span style="color:var(--muted);font-weight:400;">+$0.75</span></p>
+          <p style="font-size:0.78rem;color:var(--muted);line-height:1.8;">Vanilla · Salted Brown Sugar · Earl Grey · Local Honey · Lavender · SF Vanilla · Maple Cinnamon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating photo strip -->
+    <div class="photo-strip">
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHOZwm3wAhyaoakR-JazLlVvAfgWDc9qSbTMAmBHZRbxVDzEDCK8OkmAABe327Ha700jhdFcItRFiVEl-7yDeppqb2wdA2X09FuiLaG-f_imdI0qv1C7BirTTc34UIfcmkVRJMk6bCnbLk=w480-h640-k-no" alt="Menu item" />
+      </div>
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAGi9oysGSCl0Lz7x3qihjAayjw5Ed9dXijGXkgLrdkiMY2vpCiASJOMApoIlYuDaIVN8-BC7W5YzOkrj9cUXMU81INiwsSx1RFiua3CqDExebzo8Eof3Toxc9jgHbFjO-Ko5jeuvk_qV9qD=w480-h640-k-no" alt="Menu item" />
+      </div>
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH0-AFG6S1DwDDr6lEN3KE4CfWchTDTGqB2ldBF-gFAzbagrJliCDPXkS1hpEsg7lawFCZc_UfPp6oqOO8My__SzgH8sIef4zNDDk9qgTarawjMWaMgLHjDox_mux_4y2dBUq55ozWRVKE-=w480-h640-k-no" alt="Menu item" />
+      </div>
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTfciJw1Wmu4Cjro1BxKe8vuyeYHHoW-TZlj8QnAvCxmh6a58MdoTVlE88j8wVddITs2pOjzVnGuWufh_ooCyyvJMmls4lEkYzfgc2bBVcRz3PeUoRpnRAHUejawNX2gjt8FZHeP63zm9D=w480-h640-k-no" alt="Menu item" />
+      </div>
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF-b4mXZIWff-A1Qi3siRwgKfm3gURE8Py0B1muxQQeCKO0LjSKN5cNXQ6Sdo9t1a9M7da4v1kT3Ak7HlT_oiI7yu-fX1BEb1DeT3jJ2a4NhApa1WpCsetR6xYeC2wb1lV3WQYcIWh2e-U=w480-h640-k-no" alt="Menu item" />
+      </div>
+      <div class="strip-photo">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHHGo5yz6KH1YTMkOaDyIWtS-5U2fLoCAZh-YmZLHTl67n6dcOx588VMYoffJ0uYnvpuweDbkE11q3psBe4U5DfdlxKFfRPkhRnIp0_7kjxD9EiMDLbPetczUSAzsHUKw5IEP4qtDXFkioZ=w480-h640-k-no" alt="Menu item" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-intro">
+      <p class="label">From Our Kitchen</p>
+      <h2>A Little Look Inside</h2>
+    </div>
+    <div class="gallery-scatter">
+      <!-- Row 1 -->
+      <div class="gp gp-1">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHnt_uRk0fp8WOWek3TGAwonBkXitg_nbUyVIwSX5sEfP6-Y-IC8x5nYU-6ojLcaLw9SM2K7EV4Iy0WZJMHI5lrnPak_aIhHJMbNnewYS0iIF7IsYwKWlStdsFX0lBZFE90zUaCC8127cPx=w800-h1200-k-no" alt="Croffle Crew" />
+      </div>
+      <div class="gp gp-2">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAG5fFzpPi1vKJmCrgch1GJ59rrnFssHHZYjXnZTnKcQJ1ESddCGT0ebjyL4us3uR3UMzM_4C5XiUqWiVRIIgx6OdBwgFNSNvKdn6W6BGEPIjotuO5IX1BAd1pndQrIRMUWZmbCvC8v88vVQ=w800-h800-k-no" alt="Croffle Crew" />
+      </div>
+      <div class="gp gp-3">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHaUvJ-NfgwNZG94y6y3nd9IjI0_vvPFquMR5mpD6iP_ZFDY_xpQ99S1wWr4cagfUOBs3azNhso_XFz214yjqePMGyvdj6LrBD9_96z1VZcynrRXB3MrD7GZzvBuo31iPP7X-OrmTI3FQNi=w800-h800-k-no" alt="Croffle Crew" />
+      </div>
+      <div class="gp gp-4" style="aspect-ratio:3/4;grid-row:span 2;">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAF-b4mXZIWff-A1Qi3siRwgKfm3gURE8Py0B1muxQQeCKO0LjSKN5cNXQ6Sdo9t1a9M7da4v1kT3Ak7HlT_oiI7yu-fX1BEb1DeT3jJ2a4NhApa1WpCsetR6xYeC2wb1lV3WQYcIWh2e-U=w800-h1200-k-no" alt="Croffle Crew" />
+      </div>
+      <!-- Row 2 -->
+      <div class="gp gp-5" style="aspect-ratio:16/9;grid-column:span 2;">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHHGo5yz6KH1YTMkOaDyIWtS-5U2fLoCAZh-YmZLHTl67n6dcOx588VMYoffJ0uYnvpuweDbkE11q3psBe4U5DfdlxKFfRPkhRnIp0_7kjxD9EiMDLbPetczUSAzsHUKw5IEP4qtDXFkioZ=w1200-h800-k-no" alt="Croffle Crew" />
+      </div>
+      <div class="gp gp-6" style="aspect-ratio:1;">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHTfciJw1Wmu4Cjro1BxKe8vuyeYHHoW-TZlj8QnAvCxmh6a58MdoTVlE88j8wVddITs2pOjzVnGuWufh_ooCyyvJMmls4lEkYzfgc2bBVcRz3PeUoRpnRAHUejawNX2gjt8FZHeP63zm9D=w800-h800-k-no" alt="Croffle Crew" />
+      </div>
+      <div class="gp gp-7" style="aspect-ratio:1;">
+        <img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAHOZwm3wAhyaoakR-JazLlVvAfgWDc9qSbTMAmBHZRbxVDzEDCK8OkmAABe327Ha700jhdFcItRFiVEl-7yDeppqb2wdA2X09FuiLaG-f_imdI0qv1C7BirTTc34UIfcmkVRJMk6bCnbLk=w800-h800-k-no" alt="Croffle Crew" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info" id="info">
+  <div class="container">
+    <p class="label">Plan Your Visit</p>
+    <h2>Hours &amp; Location</h2>
+    <div class="info-grid">
+      <div class="info-block">
+        <h3>Hours</h3>
+        <div class="hours-row"><span>Monday – Wednesday</span><span>10 AM – 11 PM</span></div>
+        <div class="hours-row"><span>Thursday – Friday</span><span>10 AM – 11 PM</span></div>
+        <div class="hours-row"><span>Saturday</span><span>10 AM – 11 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>10 AM – 11 PM</span></div>
+        <div class="hours-row"><span>Today</span><span class="open">Open · Closes 11 PM</span></div>
+        <p style="margin-top:1rem;font-size:0.78rem;color:rgba(255,255,255,0.25);">Hours may vary on holidays.</p>
+      </div>
+      <div class="info-block">
+        <h3>Location</h3>
+        <p>11840 SE 82nd Ave, Suite 3072<br>Happy Valley, OR 97086</p>
+        <p style="margin-top:0.75rem;">Inside <strong style="color:rgba(255,255,255,0.7);">Clackamas Town Center</strong></p>
+        <a href="https://maps.google.com/?q=Croffle+Crew+Cafe+Happy+Valley+OR" target="_blank" class="info-cta">Get Directions ↗</a>
+      </div>
+      <div class="info-block">
+        <h3>Contact &amp; Ordering</h3>
+        <a href="tel:9714479572">(971) 447-9572</a>
+        <a href="https://instagram.com" target="_blank" style="margin-top:0.5rem;">Instagram ↗</a>
+        <p style="margin-top:1.5rem;">We offer dine-in, takeout, and delivery. Call ahead or walk right in!</p>
+        <a href="tel:9714479572" class="info-cta">Call to Order</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="label">From Our Guests</p>
+        <h2>What People Are Saying</h2>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:#c8a96e;font-size:1.1rem;">★★★★★</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:0.25rem;">4.6 · 389 reviews</p>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p>"The croffles are absolutely divine — crispy, buttery, perfectly golden. The coffee is just as impressive. This is our new family weekend spot!"</p>
+        <div class="review-name">Sarah M.</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★★</div>
+        <p>"Stumbled in while shopping and I'm so glad I did. The honey oat latte paired with a Nutella croffle is a match made in heaven."</p>
+        <div class="review-name">James T.</div>
+      </div>
+      <div class="review">
+        <div class="review-stars">★★★★☆</div>
+        <p>"Such a beautiful, airy space. The staff is warm and the croffle concept is so unique. Will definitely be back for more!"</p>
+        <div class="review-name">Priya K.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Croffle Crew Cafe</div>
+  <p>11840 SE 82nd Ave Ste 3072, Happy Valley, OR 97086 · <a href="tel:9714479572" style="color:var(--muted);">(971) 447-9572</a></p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#info">Visit</a>
+    <a href="https://instagram.com" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<!-- MENU MODAL -->
+<div class="menu-modal-overlay" id="menuModal">
+  <div class="menu-modal">
+    <button class="modal-close" id="modalClose">✕</button>
+
+    <div class="mm-header">
+      <div class="mm-logo">Croffle Crew.</div>
+      <div class="mm-hours">Open Everyday<br>From: 11AM–11PM</div>
+    </div>
+
+    <div class="mm-title-box">
+      <h2>Drinks Menu</h2>
+    </div>
+
+    <div class="mm-grid">
+      <!-- LEFT COL -->
+      <div>
+        <div class="mm-section">
+          <h3>Coffee</h3>
+          <hr class="mm-divider">
+          <div class="mm-row"><span>Espresso</span><span>4</span></div>
+          <div class="mm-row"><span>Americano</span><span>4</span></div>
+          <div class="mm-row"><span>Drip</span><span>3.5 / 3.75 / 4</span></div>
+          <div class="mm-row"><span>Cold Brew</span><span>4.5 / 5</span></div>
+        </div>
+
+        <div class="mm-section">
+          <h3>Non-Coffee</h3>
+          <hr class="mm-divider">
+          <div class="mm-row"><span>Chai Tea</span><span>4.5 / 5 / 5.5</span></div>
+          <div class="mm-row"><span>Steamer / Hot Cocoa</span><span>4 / 4.5 / 5</span></div>
+          <div class="mm-row"><span>Smith Tea</span><span>4</span></div>
+          <div class="mm-row"><span>London Fog</span><span>4.50 / 4.75 / 5</span></div>
+          <div class="mm-row"><span>Apple Cider</span><span>4 / 4.50 / 5</span></div>
+          <div class="mm-row"><span>Coke</span><span>4</span></div>
+          <div class="mm-row"><span>House Made Mojito</span><span>4.5</span></div>
+        </div>
+
+        <div class="mm-box">
+          <h3>Add-Ons</h3>
+          <hr class="mm-divider">
+          <div class="mm-row"><span>Alt Milks – Oat / Breve</span><span>1</span></div>
+          <div class="mm-row"><span>Add Shot – Espresso / Matcha</span><span>1</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT COL -->
+      <div>
+        <div class="mm-section">
+          <h3>Coffee &amp; Milk</h3>
+          <hr class="mm-divider">
+          <div class="mm-row"><span>Cortado</span><span>4.5</span></div>
+          <div class="mm-row"><span>Capp / Flat White</span><span>5</span></div>
+          <div class="mm-row"><span>Latte</span><span>5 / 5.5 / 6</span></div>
+          <div class="mm-row"><span>Mocha</span><span>6 / 6.5 / 7</span></div>
+        </div>
+
+        <div class="mm-section">
+          <h3>Matcha</h3>
+          <hr class="mm-divider">
+          <div class="mm-row"><span>Americano</span><span>3.5</span></div>
+          <div class="mm-row"><span>Latte</span><span>5 / 5.5 / 6.5</span></div>
+        </div>
+
+        <div class="mm-box">
+          <h3>Sweetener</h3>
+          <hr class="mm-divider">
+          <div class="mm-syrup-list">
+            <strong>House Made &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; .75</strong><br>
+            Vanilla<br>
+            Salted Brown Sugar<br>
+            Earl Grey<br>
+            Local Honey<br>
+            Lavender<br>
+            SF Vanilla<br>
+            Maple Cinnamon
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Float photo hover
+  document.querySelectorAll('.float-photo').forEach(photo => {
+    photo.addEventListener('mouseenter', () => {
+      photo.classList.add('is-hovered');
+    });
+    photo.addEventListener('mouseleave', () => {
+      photo.classList.remove('is-hovered');
+    });
+  });
+</script>
+</body>
+</html>
